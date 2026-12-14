@@ -1,42 +1,52 @@
-# .
+# Röpdolgozat – Könyvtári kölcsönzés (props és emit)
 
-This template should help get you started developing with Vue 3 in Vite.
+**Idő:** 25 perc **Pontszám:** 10 pont (+1 szorgalmi)
 
-## Recommended IDE Setup
+## A feladat
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+Az alkalmazás a kölcsönzött könyveidet listázza. Minden könyvnél megjelenik a címe, a szerzője és a visszahozási határideje, mellette egy **Visszahoztam** gomb. A gombra kattintva a könyv eltűnik a listából.
 
-## Recommended Browser Setup
+A komponensek, az adatok, a HTML-szerkezet és a stílusok már **készen vannak**. Neked csak a komponensek közötti **adatátadást (props)** és **eseménykezelést (emit)** kell megírnod.
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+```
+App.vue                  ← itt vannak az adatok (konyvek), itt történik a törlés
+ └─ KonyvLista.vue       ← megkapja a listát, minden könyvhöz megjelenít egy KonyvElem-et
+     └─ KonyvElem.vue    ← egy könyv adatai + Visszahoztam gomb
+```
 
-## Type Support for `.vue` Imports in TS
+**Adatok lefelé:** App → KonyvLista → KonyvElem (props)
+**Esemény felfelé:** KonyvElem → KonyvLista → App (emit)
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+A könyv típusa a `src/types/konyv.ts` fájlban található.
 
-## Customize configuration
+## Teendők
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+A megoldandó részeket `TODO` kommentek jelölik a kódban. A javasolt sorrend:
 
-## Project Setup
+### `src/components/KonyvElem.vue`
+1. Deklaráld a `konyv` propot (típusa: `Konyv`).
+2. Deklaráld a `visszahozta` eseményt, amelynek paramétere a könyv `id`-ja (`number`).
+3. A mintaszövegek helyett jelenjen meg a könyv címe, szerzője és határideje. A **Visszahoztam** gombra kattintva küldd el a `visszahozta` eseményt a könyv `id`-jával.
+
+### `src/components/KonyvLista.vue`
+4. Deklaráld a `konyvek` propot (típusa: `Konyv[]`).
+5. Deklaráld a `visszahozta` eseményt (paramétere: `number`).
+6. A `konyvek` tömb minden eleméhez jelenjen meg egy `KonyvElem` (`v-for`, `:key`). Add át neki a könyvet, és a `visszahozta` eseményét **küldd tovább** a szülőnek.
+
+### `src/App.vue`
+7. Írd meg a `visszahoz` függvény törzsét: törölje a `konyvek` tömbből a kapott `id`-jú könyvet.
+8. Add át a `konyvek` tömböt a `KonyvLista` komponensnek, és a `visszahozta` eseményre hívd meg a `visszahoz` függvényt.
+
+### Szorgalmi (+1 pont)
+A `KonyvLista.vue` alján lévő „Minden könyvet visszahoztál!” szöveg csak akkor jelenjen meg, ha a lista üres.
+
+## Indítás
 
 ```sh
 npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
 npm run dev
 ```
 
-### Type-Check, Compile and Minify for Production
+## Ellenőrzés
 
-```sh
-npm run build
-```
+A kész alkalmazásban 4 könyv jelenik meg. Bármelyik **Visszahoztam** gombra kattintva az adott könyv eltűnik a listából, a többi megmarad.
